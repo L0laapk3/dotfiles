@@ -1,0 +1,73 @@
+// DVAZERTY: modified Programmers Dvorak with Belgian AZERTY shortcuts.
+// Port of https://github.com/L0laapk3/dvazerty (dvazerty.klc).
+// Requires the "DVAZERTY" key type from types/dvazerty.
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1] = "Dvorak - Azerty (DVAZERTY)";
+
+    key.type[Group1] = "DVAZERTY";
+
+    //            Base           Shift          AltGr           Shift+AltGr     Super        Super+Shift
+    key <TLDE> { [ twosuperior,  threesuperior, NoSymbol,       NoSymbol,       twosuperior, threesuperior ] };
+    key <AE01> { [ ampersand,    1,             bar,            NoSymbol,       1,           1             ] };
+    key <AE02> { [ bracketleft,  2,             at,             NoSymbol,       2,           2             ] };
+    key <AE03> { [ braceleft,    3,             numbersign,     NoSymbol,       3,           3             ] };
+    key <AE04> { [ braceright,   4,             braceleft,      NoSymbol,       4,           4             ] };
+    key <AE05> { [ parenleft,    5,             bracketleft,    NoSymbol,       5,           5             ] };
+    key <AE06> { [ equal,        6,             asciicircum,    NoSymbol,       6,           6             ] };
+    key <AE07> { [ asterisk,     7,             NoSymbol,       NoSymbol,       7,           7             ] };
+    key <AE08> { [ parenright,   8,             NoSymbol,       NoSymbol,       8,           8             ] };
+    key <AE09> { [ plus,         9,             braceleft,      NoSymbol,       9,           9             ] };
+    key <AE10> { [ bracketright, 0,             braceright,     NoSymbol,       0,           0             ] };
+    key <AE11> { [ exclam,       percent,       NoSymbol,       NoSymbol,       parenright,  degree        ] };
+    key <AE12> { [ dollar,       grave,         NoSymbol,       NoSymbol,       minus,       underscore    ] };
+
+    key <AD01> { [ semicolon,    colon,         NoSymbol,       NoSymbol,       a,           A             ] };
+    key <AD02> { [ comma,        less,          NoSymbol,       NoSymbol,       z,           Z             ] };
+    key <AD03> { [ period,       greater,       EuroSign,       NoSymbol,       e,           E             ] };
+    key <AD04> { [ p,            P,             NoSymbol,       NoSymbol,       r,           R             ] };
+    key <AD05> { [ y,            Y,             NoSymbol,       NoSymbol,       t,           T             ] };
+    key <AD06> { [ f,            F,             NoSymbol,       NoSymbol,       y,           Y             ] };
+    key <AD07> { [ g,            G,             NoSymbol,       NoSymbol,       u,           U             ] };
+    key <AD08> { [ c,            C,             NoSymbol,       NoSymbol,       i,           I             ] };
+    key <AD09> { [ r,            R,             NoSymbol,       NoSymbol,       o,           O             ] };
+    key <AD10> { [ l,            L,             NoSymbol,       NoSymbol,       p,           P             ] };
+    key <AD11> { [ slash,        question,      dead_diaeresis, NoSymbol,       asciicircum, diaeresis     ] };
+    key <AD12> { [ at,           asciicircum,   NoSymbol,       NoSymbol,       dollar,      asterisk      ] };
+
+    key <AC01> { [ a,            A,             NoSymbol,       NoSymbol,       q,           Q             ] };
+    key <AC02> { [ o,            O,             NoSymbol,       NoSymbol,       s,           S             ] };
+    key <AC03> { [ e,            E,             NoSymbol,       NoSymbol,       d,           D             ] };
+    key <AC04> { [ u,            U,             NoSymbol,       NoSymbol,       f,           F             ] };
+    key <AC05> { [ i,            I,             NoSymbol,       NoSymbol,       g,           G             ] };
+    key <AC06> { [ d,            D,             NoSymbol,       NoSymbol,       h,           H             ] };
+    key <AC07> { [ h,            H,             NoSymbol,       NoSymbol,       j,           J             ] };
+    key <AC08> { [ t,            T,             NoSymbol,       NoSymbol,       k,           K             ] };
+    key <AC09> { [ n,            N,             NoSymbol,       NoSymbol,       l,           L             ] };
+    key <AC10> { [ s,            S,             NoSymbol,       NoSymbol,       m,           M             ] };
+    key <AC11> { [ minus,        underscore,    dead_acute,     dead_acute,     ugrave,      percent       ] };
+    key <BKSL> { [ backslash,    bar,           dead_grave,     dead_grave,     mu,          sterling      ] };
+
+    key <LSGT> { [ dollar,       asciitilde,    backslash,      NoSymbol,       less,        greater       ] };
+    key <AB01> { [ apostrophe,   quotedbl,      NoSymbol,       NoSymbol,       w,           W             ] };
+    key <AB02> { [ q,            Q,             NoSymbol,       NoSymbol,       x,           X             ] };
+    key <AB03> { [ j,            J,             NoSymbol,       NoSymbol,       c,           C             ] };
+    key <AB04> { [ k,            K,             NoSymbol,       NoSymbol,       v,           V             ] };
+    key <AB05> { [ x,            X,             NoSymbol,       NoSymbol,       b,           B             ] };
+    key <AB06> { [ b,            B,             NoSymbol,       NoSymbol,       n,           N             ] };
+    key <AB07> { [ m,            M,             NoSymbol,       NoSymbol,       comma,       question      ] };
+    key <AB08> { [ w,            W,             NoSymbol,       NoSymbol,       semicolon,   period        ] };
+    key <AB09> { [ v,            V,             NoSymbol,       NoSymbol,       colon,       slash         ] };
+    key <AB10> { [ z,            Z,             dead_tilde,     dead_tilde,     equal,       plus          ] };
+
+    // While Ctrl is held, the previous layout (be in kxkbrc) is active, so
+    // every app derives Ctrl shortcuts from Belgian AZERTY, like the Windows
+    // virtual keys of dvazerty.klc. Physical keycodes are unaffected.
+    key <LCTL> { type[Group1] = "ONE_LEVEL", symbols[Group1] = [ Control_L ],
+                 actions[Group1] = [ { SetMods(modifiers = Control), SetGroup(group = -1) } ] };
+    key <RCTL> { type[Group1] = "ONE_LEVEL", symbols[Group1] = [ Control_R ],
+                 actions[Group1] = [ { SetMods(modifiers = Control), SetGroup(group = -1) } ] };
+
+    include "level3(ralt_switch)"
+};

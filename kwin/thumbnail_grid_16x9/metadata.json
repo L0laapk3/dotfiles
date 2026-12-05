@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "zrenfire@gmail.com",
+                "Name": "Chris Holland"
+            }
+        ],
+        "Description": "Thumbnail Grid with 16:9 previews on every screen",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "thumbnail_grid_16x9",
+        "License": "GPL",
+        "Name": "Thumbnail Grid (16:9)"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

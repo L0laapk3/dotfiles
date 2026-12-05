@@ -1,0 +1,37 @@
+// Dvorak while typing, AZERTY while Super is held.
+// Super selects levels 5/6 but is preserved (not consumed), so apps still see
+// e.g. Super + e. Ctrl is handled by switching layouts instead (see the Ctrl
+// keys in symbols/dvazerty).
+default partial xkb_types "ctrl" {
+    virtual_modifiers LevelThree, Super;
+
+    type "DVAZERTY" {
+        modifiers = Shift + Lock + LevelThree + Super;
+
+        map[None]                    = Level1;
+        map[Shift]                   = Level2;
+        map[Lock]                    = Level2;
+        map[Shift+Lock]              = Level1;
+        map[LevelThree]              = Level3;
+        map[Lock+LevelThree]         = Level3;
+        map[Shift+LevelThree]        = Level4;
+        map[Shift+Lock+LevelThree]   = Level4;
+
+        map[Super]                   = Level5;
+        map[Super+Lock]              = Level5;
+        map[Super+Shift]             = Level6;
+        map[Super+Shift+Lock]        = Level6;
+
+        preserve[Super]              = Super;
+        preserve[Super+Lock]         = Super;
+        preserve[Super+Shift]        = Super;
+        preserve[Super+Shift+Lock]   = Super;
+
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Shift";
+        level_name[Level3] = "AltGr";
+        level_name[Level4] = "Shift AltGr";
+        level_name[Level5] = "Super (AZERTY)";
+        level_name[Level6] = "Super Shift (AZERTY)";
+    };
+};

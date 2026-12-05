@@ -1,0 +1,16 @@
+! include %S/evdev
+
+! layout	=	types
+  dvazerty	=	+dvazerty
+
+! layout[1]	=	types
+  dvazerty	=	+dvazerty
+
+! layout[2]	=	types
+  dvazerty	=	+dvazerty
+
+! layout[3]	=	types
+  dvazerty	=	+dvazerty
+
+! layout[4]	=	types
+  dvazerty	=	+dvazerty

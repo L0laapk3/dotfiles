@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Select DVAZERTY layout
+Comment=be stays first in kxkbrc so Wine/Proton derives AZERTY virtual keys from it; type with dvazerty
+Exec=qdbus6 org.kde.keyboard /Layouts setLayout 1
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=1
